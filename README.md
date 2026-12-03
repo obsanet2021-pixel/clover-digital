@@ -44,7 +44,7 @@ clover-digital/
 │   │   ├── animations.js   # Intersection observer animations
 │   │   └── portfolio.js    # Portfolio filter and dynamic loading
 │   └── images/
-│       ├── logo/           # Brand logos (clover p1.png)
+│       ├── logo/           # Brand logos (clover footer.svg, clover p1.svg, clover tab.svg)
 │       └── about/          # Team and about section photos
 │
 ├── data/               # JSON data files (services, portfolio, testimonials)

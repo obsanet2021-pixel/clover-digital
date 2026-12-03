@@ -36,11 +36,14 @@ Open: `admin-login.html` in your browser
 
 Or use the admin link from the website navigation (lock icon at the end of the menu)
 
-### 2. **Default Credentials**
+### 2. **Credentials**
 ```
-Email: admin@cloverdigital.com
-Password: SecureAdmin123!
+Email: (your admin email, set in the Supabase auth user)
+Password: (set in the Supabase dashboard; never commit real passwords to this repo)
 ```
+> ⚠️ Default passwords shipped in version control must be rotated immediately.
+> Create/verify the admin user in Supabase Auth, then record the secret in a
+> password manager — not in this file.
 
 ### 3. **Login Options**
 - **Standard Login**: Login for current session only

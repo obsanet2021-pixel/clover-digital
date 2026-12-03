@@ -60,7 +60,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 10px 10px 20px;
+  padding: 12px 12px 12px 20px;
   background: rgba(8,8,8,0.72);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
@@ -89,14 +89,14 @@ body::before {
   flex-shrink: 0;
 }
 .nav-links {
-  display: flex; align-items: center; gap: 2px;
+  display: flex; align-items: center; gap: 4px;
   list-style: none;
 }
 .nav-links a {
   font-size: 13.5px;
   font-weight: 450;
   color: var(--text-secondary);
-  padding: 6px 13px;
+  padding: 8px 12px;
   border-radius: var(--radius-pill);
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -104,15 +104,15 @@ body::before {
 .nav-mobile-toggle {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   padding: 8px;
   cursor: pointer;
 }
 .nav-mobile-toggle span {
-  display: block; width: 22px; height: 1.5px;
+  display: block; width: 22px; height: 2px;
   background: var(--text-secondary);
   transition: all 0.3s ease;
-  border-radius: 2px;
+  border-radius: 1px;
 }
 
 /* ─── HERO ─────────────────────────────────────── */
@@ -124,7 +124,7 @@ body::before {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 140px 24px 100px;
+  padding: 144px 24px 100px;
   overflow: hidden;
 }
 .hero::before {
@@ -245,7 +245,7 @@ body::before {
   backdrop-filter: blur(12px);
 }
 .stat-item {
-  padding: 18px 36px;
+  padding: 18px 32px;
   border-right: 1px solid var(--border-subtle);
   text-align: center;
 }
@@ -292,7 +292,7 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 20px;
+  padding: 8px 20px;
   margin: 4px 8px;
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--border-subtle);
@@ -1242,3 +1242,82 @@ body::before {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════
+   SPLASH SCREEN — structure & states
+   (keyframes → animations.css · sizing → responsive.css)
+   ═══════════════════════════════════════════════════ */
+.splash {
+  /* Timeline. --sp-hold-until is read by the script in index.html. */
+  --sp-black: 2.5s;          /* pure black before anything appears */
+  --sp-logo-dur: 1.6s;       /* logo slide-in + fade-in */
+  --sp-star-delay: 3s;       /* star starts falling while the logo is still arriving */
+  --sp-star-dur: 1s;         /* star fall (lands at 4s) */
+  --sp-glow-delay: 4s;       /* glow fires the instant the star lands */
+  --sp-glow-dur: 0.9s;
+  --sp-hold-until: 5.7s;     /* glow ends at 4.9s + 0.8s hold */
+  --sp-fade: 0.7s;           /* reveal of the website */
+
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html.splash-active .splash,
+html.splash-revealing .splash { display: flex; }
+
+/* While the intro plays: lock scroll, keep the site hidden underneath (no layout shift) */
+html.splash-active {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: #000;
+}
+html.splash-active body > *:not(.splash) { visibility: hidden; }
+
+.splash-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--sp-fade) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.splash-logo {
+  width: min(78vw, 72vh, 600px);
+  opacity: 0;                /* invisible until the entrance animation starts */
+  will-change: transform, opacity;
+}
+.splash-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;         /* lets the star start outside the logo box */
+  /* the artwork is not centred inside its viewBox — nudge it so the icon itself sits dead-centre */
+  transform: translate(-1.93%, 0.94%);
+}
+
+/* Star: starts above the screen (distance measured by script, --star-drop in SVG units) */
+.splash-star-fall { transform: translateY(calc(var(--star-drop, 1500) * -1px)); }
+.splash-star,
+.splash-halo { transform-box: fill-box; transform-origin: center; }
+.splash-halo { opacity: 0; }
+
+/* Reveal: black layer fades out, logo eases slightly toward the viewer */
+.splash.is-revealing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sp-fade) ease;
+}
+.splash.is-revealing .splash-stage { transform: scale(1.06); }
+
+/* Reduced motion: static logo (star already in place), then a soft fade */
+.splash.is-static .splash-logo { opacity: 1; }
+.splash.is-static .splash-star-fall { transform: none; }
+.splash.is-static.is-revealing { transition: opacity 0.4s ease !important; }
+.splash.is-static.is-revealing .splash-stage { transform: none; transition: none !important; }

@@ -9,6 +9,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm",
+    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger/+esm"
+  }
+}
+</script>
 <style>
 :root{color-scheme:dark;--ink:#080b09;--panel:#101612;--line:rgba(229,241,231,.12);--muted:#9da99f;--white:#f0f4ef;--green:#a7ef53;--serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace}
 *,*::before,*::after{box-sizing:border-box}html{min-height:100%;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 14% 28%,rgba(68,107,66,.13),transparent 33%),radial-gradient(ellipse at 94% 88%,rgba(167,239,83,.07),transparent 30%),var(--ink);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}.topbar{height:78px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:700;letter-spacing:.12em}.brand img{width:34px;height:34px;object-fit:contain}.top-nav{display:flex;align-items:center;gap:26px;color:#bdc6be;font-size:12px}.top-nav a:hover,.top-nav a[aria-current=page]{color:var(--green)}.nav-cta{border:1px solid var(--line);padding:10px 15px;border-radius:4px}.main{width:min(1420px,100%);margin:0 auto;padding:58px clamp(20px,5vw,76px) 78px}.eyebrow{display:flex;gap:10px;align-items:center;color:var(--green);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.eyebrow::before{content:'';height:1px;width:25px;background:var(--green)}.intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:16px 0 29px}.intro h1{font-size:clamp(38px,5vw,67px);font-weight:500;line-height:.98;letter-spacing:0;margin:0;max-width:670px}.intro h1 em{font-family:var(--serif);font-weight:400;color:var(--green)}.intro-copy{max-width:275px;color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 4px}.studio{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:17px;align-items:stretch}.watch-column{min-width:0}.player-shell{position:relative;aspect-ratio:16/9;min-height:280px;overflow:hidden;background:#0e1510;border:1px solid var(--line);isolation:isolate}.poster{position:absolute;inset:0;z-index:2;display:grid;place-items:center;overflow:hidden}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(.75);transform:scale(1.015);transition:filter .5s,transform .8s}.poster::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,6,.6),transparent 74%),linear-gradient(0deg,rgba(4,7,5,.92),transparent 56%)}.player-shell.is-playing .poster{display:none}.play-button{position:relative;z-index:2;width:84px;height:84px;border:1px solid rgba(240,244,239,.62);border-radius:50%;display:grid;place-items:center;background:rgba(8,11,9,.36);backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,background .25s}.play-button:hover{transform:scale(1.07);border-color:var(--green);background:rgba(8,11,9,.72)}.play-button img{width:40px;height:40px;object-fit:contain}.play-glyph{position:absolute;left:35px;top:33px;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid var(--green);filter:drop-shadow(0 1px 5px #000)}.poster-note{position:absolute;z-index:2;left:25px;bottom:68px;color:#fff}.poster-note span{display:block;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:8px}.poster-note strong{display:block;font-size:clamp(17px,2.2vw,27px);font-weight:500}.poster-note small{display:block;color:rgba(255,255,255,.66);font-size:12px;margin-top:5px}.video-frame{position:absolute;z-index:1;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none}.player-status{position:absolute;z-index:4;top:15px;left:16px;padding:7px 10px;background:rgba(8,11,9,.72);border:1px solid rgba(255,255,255,.12);color:#e7ede8;font:10px var(--mono);letter-spacing:.04em}.player-status:empty{display:none}.controlbar{position:absolute;z-index:5;bottom:0;left:0;right:0;min-height:54px;padding:8px 14px;display:flex;align-items:center;gap:12px;background:linear-gradient(0deg,rgba(5,8,6,.96),rgba(5,8,6,.76));opacity:.15;transition:opacity .2s}.player-shell:hover .controlbar,.controlbar:focus-within,.player-shell.is-playing .controlbar{opacity:1}.control-button{width:30px;height:30px;display:grid;place-items:center;color:var(--white);border:0;background:transparent;cursor:pointer}.control-button:hover{color:var(--green)}.control-button svg{width:18px;height:18px}.seek{min-width:30px;flex:1;accent-color:var(--green);height:4px;cursor:pointer}.time{color:#d4ddd5;font:10px var(--mono);white-space:nowrap}.volume{width:66px;accent-color:var(--green);height:4px}.quality{max-width:96px;padding:7px 25px 7px 8px;border:1px solid rgba(255,255,255,.17);border-radius:3px;background:#111712;color:#edf4ec;font:10px var(--mono);cursor:pointer}.quality:disabled{opacity:.45;cursor:not-allowed}.fullscreen{flex-shrink:0}.meta-row{display:flex;align-items:start;justify-content:space-between;gap:20px;padding:18px 2px 0}.clip-info{min-width:0}.clip-kicker{color:var(--green);font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em}.clip-title{margin:5px 0 4px;font-size:19px;font-weight:500}.clip-description{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.inquiry-toggle{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid rgba(167,239,83,.42);border-radius:4px;color:var(--green);font-size:11px;background:rgba(167,239,83,.06);cursor:pointer;transition:background .2s}.inquiry-toggle:hover,.inquiry-toggle[aria-expanded=true]{background:rgba(167,239,83,.14)}.inquiry-toggle svg{width:14px;height:14px}.inquiry-card{display:none;margin-top:14px;padding:18px;background:#101612;border:1px solid var(--line);animation:card-in .2s ease-out}.inquiry-card.open{display:block}.inquiry-card h2{margin:0 0 5px;font-size:15px;font-weight:500}.inquiry-card p{margin:0 0 13px;color:var(--muted);font-size:11px;line-height:1.6}.inquiry-card label{display:block;margin:11px 0 5px;color:#c9d3ca;font-size:10px}.inquiry-card input,.inquiry-card textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:3px;background:#090d0a;color:var(--white);font-size:12px;outline:none}.inquiry-card input:focus,.inquiry-card textarea:focus{border-color:rgba(167,239,83,.7)}.inquiry-card textarea{min-height:82px;resize:vertical;line-height:1.5}.send-inquiry{margin-top:12px;padding:10px 14px;border:0;border-radius:3px;background:var(--green);color:#11180c;font-size:11px;font-weight:700;cursor:pointer}.send-inquiry:hover{filter:brightness(1.07)}.film-list{padding:15px;background:rgba(16,22,18,.78);border:1px solid var(--line)}.list-head{display:flex;align-items:center;justify-content:space-between;padding:1px 0 13px;border-bottom:1px solid var(--line)}.list-head h2{margin:0;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em}.list-head span{color:var(--muted);font:10px var(--mono)}.film-item{width:100%;display:grid;grid-template-columns:75px 1fr;gap:11px;align-items:center;padding:13px 0;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--white);cursor:pointer}.film-item:last-child{border-bottom:0}.film-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#172019}.film-thumb img{width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:filter .2s,transform .3s}.film-item:hover .film-thumb img,.film-item[aria-current=true] .film-thumb img{filter:brightness(1);transform:scale(1.04)}.film-thumb::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,.12)}.film-play{position:absolute;z-index:1;left:50%;top:50%;width:0;height:0;transform:translate(-35%,-50%);border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid #fff}.film-copy{min-width:0}.film-copy strong{display:block;font-size:11px;font-weight:500;line-height:1.4}.film-copy small{display:block;margin-top:5px;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.05em}.list-empty{color:var(--muted);font-size:11px;line-height:1.6;margin:15px 0 2px}.bottom-note{display:flex;justify-content:space-between;gap:16px;margin-top:25px;padding-top:13px;border-top:1px solid var(--line);color:#829087;font:9px var(--mono);letter-spacing:.03em}.bottom-note a{color:#bdc9bf}.bottom-note a:hover{color:var(--green)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes card-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:900px){.studio{grid-template-columns:minmax(0,1fr) 235px;gap:12px}.film-list{padding:12px}.film-item{grid-template-columns:65px 1fr;gap:9px}.volume{width:48px}.controlbar{gap:8px}}@media(max-width:680px){.topbar{height:66px;padding:0 18px}.top-nav{gap:13px}.top-nav>a:not(.nav-cta){display:none}.main{padding:38px 17px 48px}.intro{display:block;margin:14px 0 21px}.intro h1{max-width:450px}.intro-copy{margin-top:12px;max-width:400px}.studio{grid-template-columns:1fr}.player-shell{min-height:200px}.film-list{padding:13px}.film-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0 13px}.film-item{grid-template-columns:67px 1fr}.controlbar{opacity:1;min-height:48px;padding:5px 9px;gap:6px}.volume-wrap{display:none}.quality{max-width:84px}.time{font-size:9px}.meta-row{gap:10px}.clip-title{font-size:17px}.inquiry-toggle{font-size:10px;padding:8px}.bottom-note{display:block;line-height:1.8}.bottom-note span{display:block}}@media(max-width:400px){.brand{font-size:10px;gap:7px}.brand img{width:30px;height:30px}.top-nav{font-size:11px}.player-shell{min-height:180px}.play-button{width:68px;height:68px}.play-button img{width:34px;height:34px}.play-glyph{left:28px;top:26px}.poster-note{left:15px;bottom:59px}.poster-note span{font-size:8px}.poster-note small{font-size:10px}.controlbar{gap:3px}.control-button{width:26px}.quality{font-size:9px;max-width:74px;padding-left:6px}.time{font-size:8px}.seek{min-width:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -22,6 +32,50 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @media(max-width:768px){.topbar{padding-left:16px}.top-nav{display:none}.topbar.menu-open .top-nav{position:absolute;top:calc(100% + 10px);left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(8,8,8,.97);backdrop-filter:blur(20px)}.topbar.menu-open .top-nav a{text-align:center;padding:12px}.topbar.menu-open .top-nav .nav-cta{margin:5px 0 0}.nav-mobile-toggle{display:flex;flex-direction:column;gap:5px;padding:8px;border:0;background:none}.nav-mobile-toggle span{display:block;width:22px;height:1.5px;border-radius:2px;background:rgba(255,255,255,.75)}.main{padding-top:116px}.intro h1{font-size:clamp(40px,10vw,60px)}}
 @media(max-width:680px){.main{padding-top:112px}.intro{margin-bottom:24px}.intro-copy{font-size:14px}.film-list{border-radius:10px}}
 .video-frame{pointer-events:auto;object-fit:contain}.player-shell.has-started .poster{display:none}.player-shell:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;background:#000}.player-shell:fullscreen .video-frame{object-fit:contain}.gallery-section{margin-top:30px}.gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}.gallery-heading h2{margin:0;font-size:16px;font-weight:500}.gallery-heading p{margin:5px 0 0;color:var(--muted);font-size:11px}.gallery-actions{display:flex;gap:7px}.gallery-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--white);background:#0d0d0d;cursor:pointer}.gallery-arrow:hover{border-color:var(--green);color:var(--green)}.gallery-arrow svg{width:15px;height:15px}.image-rail{display:grid;grid-auto-columns:minmax(190px,28%);grid-auto-flow:column;gap:11px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(44,197,110,.55) rgba(255,255,255,.07);padding:2px 1px 12px}.image-slide{position:relative;aspect-ratio:16/10;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;background:#101410;cursor:zoom-in}.image-slide img{width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}.image-slide:hover img{transform:scale(1.035);filter:brightness(1.08)}.image-slide span{position:absolute;left:10px;bottom:10px;padding:5px 8px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(0,0,0,.64);color:#fff;font:9px var(--mono)}.image-viewer{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.9);backdrop-filter:blur(10px)}.image-viewer.open{display:flex}.image-viewer img{max-width:min(1100px,100%);max-height:85vh;object-fit:contain}.image-viewer-close{position:absolute;top:20px;right:20px;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:#111;color:#fff;font-size:21px;cursor:pointer}.image-viewer-caption{position:absolute;bottom:22px;left:20px;right:20px;text-align:center;color:rgba(255,255,255,.75);font-size:12px}.quality:disabled{opacity:.55;cursor:not-allowed}@media(max-width:680px){.image-rail{grid-auto-columns:minmax(210px,72%)}.gallery-heading h2{font-size:15px}.gallery-heading p{max-width:240px}.gallery-arrow{width:32px;height:32px}}
+</style>
+<style>
+#karionExperience{margin-top:76px;color:#eef4ef}
+#karionExperience .karion-heading{margin:0 auto 20px;text-align:center}
+#karionExperience .karion-heading h2{margin:8px 0;font-size:clamp(24px,3vw,38px);font-weight:500;line-height:1.1}
+#karionExperience .karion-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+#karionExperience .karion-heading .karion-eyebrow{color:var(--green);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+#karionExperience .karion-scroll-track{position:relative;height:360vh}
+#karionExperience .karion-stage{position:sticky;top:10px;height:min(75svh,720px);min-height:320px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#07090a;isolation:isolate}
+#karionExperience .karion-scene{position:absolute;inset:0;z-index:0}
+#karionExperience .karion-scene canvas{display:block;width:100%;height:100%}
+#karionExperience .karion-veil,#karionExperience .karion-vignette{position:absolute;inset:0;pointer-events:none}
+#karionExperience .karion-veil{z-index:1;background:#07090a;opacity:.92}
+#karionExperience .karion-vignette{z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(3,5,4,.7) 100%)}
+#karionExperience .karion-intro{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,8vw,100px)}
+#karionExperience .karion-intro p{max-width:430px;margin:0;color:#b3beb7;font-size:clamp(12px,1.4vw,15px);line-height:1.65}
+#karionExperience .karion-intro .karion-kicker{margin-bottom:8px;color:var(--green);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+#karionExperience .karion-intro h3{margin:0;font-size:clamp(64px,15vw,180px);font-weight:700;line-height:.86;letter-spacing:-.07em}
+#karionExperience .karion-cue{position:absolute;left:clamp(24px,8vw,100px);bottom:38px;display:flex;align-items:center;gap:11px;color:#b2beb6;font:10px var(--mono);letter-spacing:.12em}
+#karionExperience .karion-mouse{width:16px;height:26px;display:grid;place-items:start center;padding-top:5px;border:1px solid #718078;border-radius:10px}
+#karionExperience .karion-mouse i{width:2px;height:5px;border-radius:2px;background:var(--green);animation:karion-scroll-cue 1.4s infinite}
+#karionExperience .karion-hud{position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;transition:opacity .4s}
+#karionExperience .karion-chapters{position:absolute;left:clamp(20px,4.5vw,56px);bottom:40px;height:18px}
+#karionExperience .karion-chapters p{position:absolute;left:0;bottom:0;width:max-content;margin:0;color:#c3cec7;font:10px var(--mono);letter-spacing:.12em;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+#karionExperience .karion-chapters p.is-active{opacity:1;transform:none}
+#karionExperience .karion-chapters b{margin-right:9px;color:var(--green);font-weight:500}
+#karionExperience .karion-readout{position:absolute;right:clamp(16px,4.5vw,56px);bottom:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px;color:#aab7af;font:9px var(--mono);letter-spacing:.08em;text-align:right}
+#karionExperience .karion-progress{position:absolute;z-index:4;right:0;bottom:0;left:0;height:2px;background:rgba(255,255,255,.16)}
+#karionExperience .karion-progress-fill{width:0;height:100%;background:var(--green);box-shadow:0 0 12px var(--green)}
+#karionExperience .karion-loading,#karionExperience .karion-error{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);max-width:min(500px,90%);padding:13px 16px;border:1px solid var(--line);background:rgba(5,10,7,.88);color:#d8e2db;font:10px var(--mono);letter-spacing:.08em;text-align:center}
+#karionExperience .karion-error{border-color:#8e5144;background:#241714;color:#ffd5ca;line-height:1.7;letter-spacing:0}
+#karionExperience .karion-outro{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,8vw,100px);background:linear-gradient(180deg,rgba(7,9,10,.08),rgba(7,9,10,.94));opacity:0;pointer-events:none}
+#karionExperience .karion-outro p{margin:0 0 12px;color:var(--green);font:10px var(--mono);letter-spacing:.14em}
+#karionExperience .karion-outro h3{margin:0;font-size:clamp(34px,6vw,78px);font-weight:600;line-height:.96;letter-spacing:-.05em}
+#karionExperience .karion-outro em{color:var(--green);font-style:normal}
+@keyframes karion-scroll-cue{0%{transform:translateY(0);opacity:1}80%,100%{transform:translateY(8px);opacity:0}}
+@media(max-width:680px){
+  #karionExperience{margin-top:54px}
+  #karionExperience .karion-scroll-track{height:320vh}
+  #karionExperience .karion-stage{top:8px;height:68svh;min-height:300px;max-height:620px}
+  #karionExperience .karion-intro h3{font-size:clamp(64px,19vw,124px)}
+  #karionExperience .karion-chapters{bottom:42px}
+  #karionExperience .karion-readout{gap:6px 10px;font-size:8px}
+}
 </style>
 </head>
 <body>
@@ -105,6 +159,45 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
       <p class="list-empty" id="listEmpty" hidden>New films are on the way. Have a project in mind? <a href="contact.html">Talk to us.</a></p>
     </aside>
   </section>
+  <section class="karion-experience" id="karionExperience" aria-labelledby="karionTitle" data-scene-ready="false" data-camera="blender-only">
+    <div class="karion-heading">
+      <p class="karion-eyebrow">Clover motion studio / Interactive 3D</p>
+      <h2 id="karionTitle">A scene in motion.</h2>
+      <p>Scroll through the original Karion Blender scene.</p>
+    </div>
+    <div class="karion-scroll-track" id="karionScrollTrack">
+      <div class="karion-stage" id="karionStage" aria-label="Scroll-controlled Karion 3D animation">
+        <div class="karion-scene" id="karionScene"></div>
+        <div class="karion-veil" id="karionVeil"></div>
+        <div class="karion-vignette"></div>
+        <div class="karion-intro" id="karionIntro">
+          <p class="karion-kicker">A scroll-directed scene / 001</p>
+          <h3>KARION</h3>
+          <p>A real Blender scene, directed by your scroll.</p>
+        </div>
+        <div class="karion-cue" id="karionCue"><span class="karion-mouse"><i></i></span>SCROLL TO ENTER</div>
+        <div class="karion-hud" id="karionHud" aria-hidden="true">
+          <div class="karion-chapters">
+            <p data-at="0" class="is-active"><b>01</b> THE APPROACH</p>
+            <p data-at="0.38"><b>02</b> THE CHARACTER</p>
+            <p data-at="0.78"><b>03</b> ARRIVAL</p>
+          </div>
+          <div class="karion-readout">
+            <span id="karionFrame">FRAME 001 / 400</span>
+            <span id="karionPercent">00%</span>
+            <span id="karionAnimationStatus" aria-live="polite">LOADING SCENE</span>
+          </div>
+        </div>
+        <div class="karion-outro" id="karionOutro" aria-hidden="true">
+          <p>END OF SCENE</p>
+          <h3>Made in Blender.<br><em>Played by the web.</em></h3>
+        </div>
+        <div class="karion-progress" aria-hidden="true"><div class="karion-progress-fill" id="karionProgressFill"></div></div>
+        <div class="karion-loading" id="karionLoading" role="status">LOADING 3D SCENE</div>
+        <div class="karion-error" id="karionError" role="alert" hidden></div>
+      </div>
+    </div>
+  </section>
   <div class="bottom-note"><span>CREATIVE DIRECTION / 3D / MOTION</span><span>Have a brief? <a href="contact.html">Tell us about it ↗</a></span></div>
 </main>
 <div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -169,6 +262,395 @@ document.getElementById('imageViewerClose').addEventListener('click',closeImage)
 elements.imageViewer.addEventListener('click',event=>{if(event.target===elements.imageViewer)closeImage()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeImage()});
 document.addEventListener('contextmenu',event=>{if(event.target.closest('.player-shell'))event.preventDefault()});
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+const section = document.getElementById('karionExperience');
+const host = document.getElementById('karionScene');
+const track = document.getElementById('karionScrollTrack');
+const ui = {
+  stage: document.getElementById('karionStage'),
+  intro: document.getElementById('karionIntro'),
+  cue: document.getElementById('karionCue'),
+  veil: document.getElementById('karionVeil'),
+  hud: document.getElementById('karionHud'),
+  outro: document.getElementById('karionOutro'),
+  loading: document.getElementById('karionLoading'),
+  error: document.getElementById('karionError'),
+  frame: document.getElementById('karionFrame'),
+  percent: document.getElementById('karionPercent'),
+  progress: document.getElementById('karionProgressFill'),
+  animationStatus: document.getElementById('karionAnimationStatus')
+};
+const FPS = 24;
+const SOURCE_ASPECT = 16 / 9;
+const state = {
+  ready: false,
+  root: null,
+  exportedCamera: null,
+  mixer: null,
+  clips: [],
+  duration: 0,
+  target: 0,
+  current: 0,
+  lastTime: -1,
+  characterAnimated: false,
+  disposed: false
+};
+const cameraPosition = new THREE.Vector3();
+const cameraRotation = new THREE.Quaternion();
+const cameraScale = new THREE.Vector3();
+
+gsap.registerPlugin(ScrollTrigger);
+
+function showError(message, error) {
+  if (error) console.error('[karion] scene load failed', error);
+  ui.loading.hidden = true;
+  ui.error.hidden = false;
+  ui.error.textContent = message;
+  ui.animationStatus.textContent = 'SCENE LOAD ERROR';
+}
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+} catch (error) {
+  showError('This browser could not initialize WebGL for the 3D scene.', error);
+}
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#07090a');
+  scene.fog = new THREE.FogExp2('#07090a', 0.006);
+  RectAreaLightUniformsLib.init();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = environment;
+  scene.environmentIntensity = 0.18;
+
+  const renderCamera = new THREE.PerspectiveCamera(12, 1, 0.1, 1000);
+  const vector = new THREE.Vector3();
+  let dirty = true;
+  let lastRenderedProgress = -1;
+  let scrollTrigger;
+
+  function applyFov(aspect) {
+    const baseFov = THREE.MathUtils.degToRad(state.exportedCamera.fov);
+    const horizontalHalfFov = Math.tan(baseFov / 2) * SOURCE_ASPECT;
+    renderCamera.fov = aspect >= SOURCE_ASPECT
+      ? THREE.MathUtils.radToDeg(baseFov)
+      : THREE.MathUtils.radToDeg(2 * Math.atan(horizontalHalfFov / aspect));
+    renderCamera.aspect = aspect;
+    renderCamera.updateProjectionMatrix();
+  }
+
+  function syncBlenderCamera() {
+    state.exportedCamera.updateWorldMatrix(true, false);
+    state.exportedCamera.matrixWorld.decompose(cameraPosition, cameraRotation, cameraScale);
+    renderCamera.position.copy(cameraPosition);
+    renderCamera.quaternion.copy(cameraRotation);
+    renderCamera.near = state.exportedCamera.near;
+    renderCamera.far = state.exportedCamera.far;
+    renderCamera.updateProjectionMatrix();
+  }
+
+  function applyTimeline(progress) {
+    const poseChanged = Math.abs(progress - lastRenderedProgress) > 1e-7;
+    if (state.mixer && poseChanged) {
+      const time = Math.min(progress * state.duration, state.duration - 1e-4);
+      state.mixer.setTime(Math.max(0, time));
+      state.lastTime = time;
+      lastRenderedProgress = progress;
+      if (state.characterAnimated) renderer.shadowMap.needsUpdate = true;
+    }
+    state.root.updateMatrixWorld(true);
+    syncBlenderCamera();
+    if (poseChanged) {
+      section.dataset.animationTime = Math.max(0, progress * state.duration).toFixed(3);
+      section.dataset.blenderCameraPosition = cameraPosition.toArray().map(value => value.toFixed(3)).join(',');
+    }
+
+    const frame = Math.round(progress * state.duration * FPS) + 1;
+    ui.frame.textContent = `FRAME ${String(frame).padStart(3, '0')} / ${Math.round(state.duration * FPS) + 1}`;
+    ui.percent.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
+    ui.progress.style.width = `${progress * 100}%`;
+    section.dataset.progress = progress.toFixed(3);
+    section.dataset.frame = String(frame);
+    document.querySelectorAll('#karionExperience .karion-chapters p').forEach((chapter, index, chapters) => {
+      const start = Number(chapter.dataset.at);
+      const end = chapters[index + 1] ? Number(chapters[index + 1].dataset.at) : 2;
+      chapter.classList.toggle('is-active', progress >= start && progress < end);
+    });
+  }
+
+  scrollTrigger = ScrollTrigger.create({
+    trigger: track,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: trigger => { state.target = trigger.progress; },
+    onRefresh: trigger => { state.target = trigger.progress; }
+  });
+  gsap.timeline({
+    scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: true }
+  })
+    .fromTo(ui.intro, { y: 0, opacity: 1, filter: 'blur(0px)' }, { y: -50, opacity: 0, filter: 'blur(10px)', ease: 'none' }, 0)
+    .fromTo(ui.cue, { opacity: 1 }, { opacity: 0, ease: 'none' }, 0)
+    .fromTo(ui.veil, { opacity: 0.92 }, { opacity: 0, ease: 'power1.in' }, 0.08)
+    .fromTo(ui.hud, { opacity: 0 }, { opacity: 1, ease: 'none' }, 0.08)
+    .fromTo(ui.outro, { opacity: 0 }, { opacity: 1, ease: 'none' }, 0.88);
+
+  function rebuildLights(root) {
+    root.updateMatrixWorld(true);
+    const lightsNode = root.getObjectByName('Lights');
+    const aim = new THREE.Vector3(0, 1, -2.8);
+    (lightsNode ? lightsNode.children : []).forEach(node => {
+      const position = node.getWorldPosition(new THREE.Vector3());
+      let light;
+      if (position.y > 5) light = new THREE.RectAreaLight(0xfff0dc, 2.2, 3.2, 3.2);
+      else if (position.z < -10) light = new THREE.RectAreaLight(0xcfe3ff, 3.5, 5, 5);
+      else light = new THREE.PointLight(0xff6a2a, 6, 8, 2);
+      light.position.copy(position);
+      if (light.isRectAreaLight) light.lookAt(position.y > 5 ? new THREE.Vector3(position.x, 0, position.z) : aim);
+      scene.add(light);
+    });
+    const sun = new THREE.DirectionalLight(0xfff1d8, 0.9);
+    sun.position.set(-4, 12, 4);
+    sun.target.position.set(0, 0, -3);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.03;
+    scene.add(sun, sun.target);
+  }
+
+  function prepareMaterials(root) {
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const stats = { materials: new Set(), textures: new Set(), emissiveClamped: 0 };
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      object.castShadow = true;
+      object.receiveShadow = true;
+      object.frustumCulled = !object.isSkinnedMesh;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach(material => {
+        stats.materials.add(material);
+        for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap', 'aoMap']) {
+          if (material[key]) {
+            material[key].anisotropy = maxAnisotropy;
+            stats.textures.add(material[key]);
+          }
+        }
+        if (material.map) material.map.colorSpace = THREE.SRGBColorSpace;
+        if (material.emissiveMap) material.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+        if (material.emissiveIntensity > 4) {
+          material.emissiveIntensity = 4;
+          stats.emissiveClamped++;
+        }
+        if (!material.emissiveMap && material.map
+          && material.emissive.r > 0.99 && material.emissive.g > 0.99 && material.emissive.b > 0.99
+          && material.emissiveIntensity === 1) {
+          material.emissive.set(0x000000);
+        }
+        material.needsUpdate = true;
+      });
+    });
+    return stats;
+  }
+
+  function lavaify(material) {
+    material.color.set(0x060302);
+    material.emissive.set(0xffffff);
+    material.emissiveIntensity = 1;
+    material.onBeforeCompile = shader => {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vLavaP;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLavaP = (modelMatrix * vec4(position, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vLavaP;
+float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+{ float n = vn(vLavaP*1.6)*.55 + vn(vLavaP*3.7)*.3 + vn(vLavaP*8.0)*.15;
+  vec3 lc = mix(vec3(.18,.008,0.), vec3(1.,.26,.03), smoothstep(.40,.60,n));
+  lc = mix(lc, vec3(1.,.75,.25), smoothstep(.68,.86,n));
+  totalEmissiveRadiance = lc * 1.8; }`);
+    };
+    material.customProgramCacheKey = () => 'lava-v1';
+  }
+
+  function describeClips(clips) {
+    return clips.map(clip => {
+      let movingTracks = 0;
+      clip.tracks.forEach(track => {
+        const size = track.getValueSize();
+        for (let key = 1; key < track.times.length; key++) {
+          let changed = false;
+          for (let component = 0; component < size; component++) {
+            if (Math.abs(track.values[key * size + component] - track.values[component]) > 1e-5) {
+              changed = true;
+              break;
+            }
+          }
+          if (changed) {
+            movingTracks++;
+            break;
+          }
+        }
+      });
+      return { name: clip.name, movingTracks };
+    });
+  }
+
+  function updateSize() {
+    const width = host.clientWidth;
+    const height = host.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    if (state.exportedCamera) applyFov(width / height);
+    else {
+      renderCamera.aspect = width / height;
+      renderCamera.updateProjectionMatrix();
+    }
+    dirty = true;
+  }
+  const resizeObserver = new ResizeObserver(updateSize);
+  resizeObserver.observe(ui.stage);
+  window.addEventListener('resize', updateSize);
+
+  const modelUrl = new URL('karion-3d/public/models/karion-animation.glb', document.baseURI).href;
+  new GLTFLoader().load(modelUrl, gltf => {
+    const root = gltf.scene;
+    state.root = root;
+    state.exportedCamera = null;
+    root.traverse(object => {
+      if (object.isCamera && !state.exportedCamera) state.exportedCamera = object;
+    });
+    if (!state.exportedCamera) {
+      showError('The Karion model did not contain its Blender camera animation.');
+      return;
+    }
+    scene.add(root);
+    const materialStats = prepareMaterials(root);
+    root.traverse(object => {
+      if (!object.isSkinnedMesh) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach((material, index) => {
+        if (material.name !== '') return;
+        const replacement = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.6 });
+        if (Array.isArray(object.material)) object.material[index] = replacement;
+        else object.material = replacement;
+      });
+    });
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach(material => {
+        if (material.name === 'Molten Lava' && !material.userData.lava) {
+          material.userData.lava = true;
+          lavaify(material);
+        }
+      });
+    });
+    rebuildLights(root);
+
+    state.clips = gltf.animations;
+    state.duration = Math.max(...state.clips.map(clip => clip.duration));
+    if (!Number.isFinite(state.duration) || state.duration <= 0) {
+      showError('The Karion model does not contain a playable animation.');
+      return;
+    }
+    const clipInfo = describeClips(state.clips);
+    state.characterAnimated = clipInfo.some(clip => !/camera/i.test(clip.name) && clip.movingTracks > 0);
+    let meshCount = 0;
+    let skinnedMeshCount = 0;
+    root.traverse(object => {
+      if (object.isMesh) meshCount++;
+      if (object.isSkinnedMesh) skinnedMeshCount++;
+    });
+    section.dataset.meshCount = String(meshCount);
+    section.dataset.skinnedMeshCount = String(skinnedMeshCount);
+    section.dataset.materialCount = String(materialStats.materials.size);
+    section.dataset.textureCount = String(materialStats.textures.size);
+    state.mixer = new THREE.AnimationMixer(root);
+    state.clips.forEach(clip => state.mixer.clipAction(clip).play());
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+
+    state.ready = true;
+    section.dataset.sceneReady = 'true';
+    section.dataset.characterAnimation = state.characterAnimated ? 'animated' : 'static-source-clip';
+    ui.animationStatus.textContent = state.characterAnimated
+      ? 'BLENDER CAMERA + CHARACTER ANIMATION'
+      : 'BLENDER CAMERA · CHARACTER CLIP IS A HELD POSE';
+    ui.loading.hidden = true;
+    updateSize();
+    applyTimeline(0);
+    dirty = true;
+    ScrollTrigger.refresh();
+  }, event => {
+    if (event.total) ui.loading.textContent = `LOADING 3D SCENE · ${Math.round(event.loaded / event.total * 100)}%`;
+  }, error => {
+    showError('The original Karion GLB could not be loaded. Check the browser connection and reload the page.', error);
+  });
+
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    if (state.disposed || !state.ready) return;
+    const delta = Math.min(clock.getDelta(), 0.1);
+    state.current += (state.target - state.current) * (1 - Math.exp(-delta * 9));
+    if (Math.abs(state.target - state.current) < 1e-4) state.current = state.target;
+    applyTimeline(state.current);
+    const progressKey = state.current.toFixed(5);
+    if (progressKey !== section.dataset.renderedProgress) {
+      section.dataset.renderedProgress = progressKey;
+      dirty = true;
+    }
+    if (dirty) {
+      dirty = false;
+      renderer.render(scene, renderCamera);
+    }
+  });
+
+  function dispose() {
+    if (state.disposed) return;
+    state.disposed = true;
+    renderer.setAnimationLoop(null);
+    state.mixer?.stopAllAction();
+    resizeObserver.disconnect();
+    window.removeEventListener('resize', updateSize);
+    scrollTrigger?.kill();
+    scene.traverse(object => {
+      object.geometry?.dispose?.();
+      object.skeleton?.dispose?.();
+      const materials = Array.isArray(object.material) ? object.material : object.material ? [object.material] : [];
+      materials.forEach(material => {
+        Object.values(material).forEach(value => { if (value?.isTexture) value.dispose(); });
+        material.dispose();
+      });
+    });
+    environment.dispose();
+    pmrem.dispose();
+    renderer.dispose();
+  }
+  window.addEventListener('pagehide', dispose, { once: true });
+}
 </script>
 </body>
 </html>

@@ -6,5 +6,7 @@ function escapeHtml(str) {
     if (!str) return '';
     const div = document.createElement('div');
     div.textContent = str;
-    return div.innerHTML;
+    // innerHTML escapes < > & but not quotes; escape those too so the value
+    // is safe inside double-quoted attributes (value="…", oninput handlers).
+    return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07090a" />
+<meta name="description" content="Karion — a scroll-controlled 3D experience from a Blender scene." />
+<title>Karion — Design Clover 3D</title>
+</head>
+<body>
+<div id="scene" aria-label="Interactive 3D scene"></div>
+<div class="veil" id="veil"></div>
+<div class="vignette"></div>
+
+<header class="topbar"><a class="brand" href="#top">✳ DESIGN CLOVER <i>/</i> 3D LAB</a><span class="status"><b class="dot" id="dot"></b><span id="load-status">LOADING</span></span></header>
+
+<main>
+  <section class="intro" id="top">
+    <div class="intro-inner" id="intro-inner">
+      <p class="eyebrow">A SCROLL-DIRECTED SCENE · 001</p>
+      <h1>KARION</h1>
+      <p class="sub">A real Blender scene, directed by your scroll.</p>
+    </div>
+    <div class="cue"><span class="mouse"><i></i></span>SCROLL TO ENTER</div>
+  </section>
+
+  <section class="experience" id="experience"></section>
+
+  <section class="outro">
+    <p class="eyebrow">END OF SCENE</p>
+    <h2>Made in Blender.<br /><em>Played by the web.</em></h2>
+    <a href="#top" class="back">REPLAY ↑</a>
+  </section>
+</main>
+
+<div class="hud" id="hud">
+  <div class="chapters"><p data-at="0" class="on"><b>01</b> THE APPROACH</p><p data-at="0.38"><b>02</b> THE CHARACTER</p><p data-at="0.78"><b>03</b> ARRIVAL</p></div>
+  <div class="readout"><span id="frame-readout">FRAME 001 / 400</span><span id="pct-readout">00%</span></div>
+</div>
+<div class="progress"><div id="progress-fill"></div></div>
+
+<aside class="dev" id="dev">
+  <button class="dev-toggle" id="dev-toggle">DEV</button>
+  <div class="dev-body" id="dev-body" hidden>
+    <div class="row"><button id="cam-blender" class="on">BLENDER CAM</button><button id="cam-free">FREE CAM</button></div>
+    <div class="row"><button id="play">▶ PLAY</button><button id="reset">↺ RESET</button></div>
+    <div class="kv"><span>progress</span><b id="d-progress">0.000</b></div>
+    <div class="kv"><span>time</span><b id="d-time">0.000 / 0.000 s</b></div>
+    <div class="kv"><span>camera</span><b id="d-cam">—</b></div>
+    <div class="clips" id="d-clips"></div>
+  </div>
+</aside>
+
+<div class="loading" id="loading"><i class="spinner"></i><span id="loading-text">LOADING SCENE</span></div>
+<div class="error" id="error" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

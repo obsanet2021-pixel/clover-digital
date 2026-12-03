@@ -122,3 +122,50 @@
 .page-transition {
     animation: fadeIn 0.5s ease;
 }
+
+
+/* ═══════════════════════════════════════════════════
+   SPLASH SCREEN — timeline (starts when .is-playing is added)
+   0 – 2.5s   black
+   2.5 – 4.1s logo slides in from the right + fades in
+   3 – 4s     star falls into its original position
+   4 – 4.9s   star glow pulse, then back to plain white
+   4.9 – 5.7s logo holds · 5.7s+ website reveals
+   ═══════════════════════════════════════════════════ */
+@keyframes splashSlide {
+  from { transform: translate3d(60vw, 0, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes splashFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes splashStarFall {
+  from { transform: translateY(calc(var(--star-drop, 1500) * -1px)); }
+  to   { transform: translateY(0); }
+}
+@keyframes splashStarPulse {
+  0%   { transform: scale(1);    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+  18%  { transform: scale(1.22); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.7)); }
+  100% { transform: scale(1);    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0)); }
+}
+@keyframes splashHalo {
+  0%   { opacity: 0;   transform: scale(0.3); }
+  20%  { opacity: 0.95; transform: scale(0.8); }
+  100% { opacity: 0;   transform: scale(1.6); }
+}
+
+.splash.is-playing .splash-logo {
+  animation:
+    splashSlide var(--sp-logo-dur) cubic-bezier(0.16, 1, 0.3, 1) var(--sp-black) both,
+    splashFade 1s ease-out var(--sp-black) both;
+}
+.splash.is-playing .splash-star-fall {
+  animation: splashStarFall var(--sp-star-dur) cubic-bezier(0.55, 0, 0.35, 1) var(--sp-star-delay) both;
+}
+.splash.is-playing .splash-star {
+  animation: splashStarPulse var(--sp-glow-dur) ease-out var(--sp-glow-delay) backwards;
+}
+.splash.is-playing .splash-halo {
+  animation: splashHalo var(--sp-glow-dur) ease-out var(--sp-glow-delay) both;
+}

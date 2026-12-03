@@ -191,3 +191,28 @@
     font-size: 1.4rem;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════
+   SPLASH SCREEN — responsive sizing
+   ═══════════════════════════════════════════════════ */
+@supports (height: 100dvh) {
+  .splash { height: 100dvh; bottom: auto; }   /* mobile browser toolbars never leave a gap */
+}
+
+@media (max-width: 1024px) {
+  .splash-logo { width: min(72vw, 66vh, 520px); }
+}
+
+@media (max-width: 768px) {
+  .splash-logo { width: min(84vw, 62vh, 440px); }
+}
+
+@media (max-width: 380px) {
+  .splash-logo { width: min(90vw, 60vh, 340px); }
+}
+
+/* phones held sideways */
+@media (orientation: landscape) and (max-height: 500px) {
+  .splash-logo { width: min(60vw, 88vh, 380px); }
+}

@@ -206,7 +206,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
         <!-- BRAND -->
         <div class="brand-section">
             <div class="brand-logo-row">
-                <img src="assets/images/logo/clover g2.png" alt="Clover Digital Logo" class="brand-logo">
+                <img src="assets/images/logo/clover footer.svg" alt="Clover Digital Logo" class="brand-logo">
             </div>
             <p class="brand-description">
                 We engineer digital excellence that drives growth.
@@ -270,7 +270,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-frame-wrap">
-      <iframe id="modalIframe" src="website_preview.html" title="Clover Digital project explorer"></iframe>
+      <iframe id="modalIframe" src="website_preview.html" title="Clover Digital project explorer" referrerpolicy="no-referrer"></iframe>
     </div>
   </div>
 </div>
@@ -311,7 +311,7 @@ body::before{content:'';position:fixed;inset:0;background-image:url("data:image/
     <div class="model-stage">
       <span class="model-source-badge" id="modelSourceBadge"><i class="fas fa-cube"></i> 3D</span>
       <model-viewer id="modelViewerEl" camera-controls auto-rotate shadow-intensity="1" exposure="1"></model-viewer>
-      <iframe id="sketchfabViewerEl" title="Sketchfab 3D model viewer" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share style="display:none"></iframe>
+      <iframe id="sketchfabViewerEl" title="Sketchfab 3D model viewer" allow="autoplay; fullscreen" style="display:none"></iframe>
     </div>
     <div class="lightbox-footer">
       <p id="modelCaption"></p>
@@ -422,8 +422,15 @@ function openFeaturedPreview(){
 }
 function openLiveModal(p){
   document.getElementById('modalTitle').textContent=p.title||'Project explorer';
-  document.getElementById('modalIframe').src=p.live_url;
+  document.getElementById('modalIframe').src=safeEmbedUrl(p.live_url)||'about:blank';
   document.getElementById('previewModal').classList.add('open');
+}
+/* Guard embed sinks: portfolio data is admin-managed but rendered for all
+   visitors, so reject anything that could execute as script in the sink. */
+function safeEmbedUrl(u){
+  u=String(u||'');
+  if(/^(javascript|vbscript|data):/i.test(u.trim()))return '';
+  return u;
 }
 function closeModal(){
   document.getElementById('previewModal').classList.remove('open');
@@ -484,13 +491,13 @@ function openModelViewer(p){
     mv.style.display='none';
     mv.removeAttribute('src');
     sf.style.display='block';
-    sf.src=toSketchfabEmbedUrl(p.sketchfab_url);
+    sf.src=safeEmbedUrl(toSketchfabEmbedUrl(p.sketchfab_url))||'about:blank';
     badge.innerHTML='<i class="fab fa-sketchfab"></i> Sketchfab';
   }else{
     sf.style.display='none';
     sf.src='';
     mv.style.display='block';
-    mv.setAttribute('src',p.model_url);
+    mv.setAttribute('src',safeEmbedUrl(p.model_url));
     if(p.image)mv.setAttribute('poster',p.image);
     badge.innerHTML='<i class="fas fa-cube"></i> 3D model';
   }

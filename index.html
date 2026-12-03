@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Splash gate: decides BEFORE first paint whether the intro plays (first visit of the session only) -->
+<script>
+(function () {
+  var skip = false;
+  try { if (sessionStorage.getItem('cloverSplashSeen') === '1') skip = true; } catch (e) {}
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin) skip = true; } catch (e) {}
+  if (!skip) document.documentElement.classList.add('splash-active');
+})();
+</script>
 <title>CLOVER DIGITAL — We Engineer Digital Excellence</title>
 <meta name="description" content="Premium digital agency delivering cutting-edge web development, design and marketing solutions that drive real growth">
 <meta name="keywords" content="digital agency, web development, web design, digital marketing, CLOVER DIGITAL">
@@ -22,11 +31,108 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/css/main.css?v=2">
-<link rel="stylesheet" href="assets/css/responsive.css?v=2">
-<link rel="stylesheet" href="assets/css/animations.css?v=2">
+<link rel="stylesheet" href="assets/css/main.css?v=3">
+<link rel="stylesheet" href="assets/css/responsive.css?v=3">
+<link rel="stylesheet" href="assets/css/animations.css?v=3">
 </head>
 <body>
+<!-- ─── SPLASH SCREEN ────────────────────────────── -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-stage">
+    <div class="splash-logo">
+      <svg class="splash-svg" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 812.48"><defs><style>.spc-1{fill:none;}.spc-2{clip-path:url(#sp-clip-path);}.spc-3{fill:url(#sp-linear-gradient);}.spc-4{fill:url(#sp-radial-gradient);}.spc-5{fill:url(#sp-radial-gradient-2);}.spc-6{fill:url(#sp-linear-gradient-2);}.spc-7{fill:#fff;}.spc-8{fill:#0b0c0b;}.spc-9{fill:url(#sp-linear-gradient-3);}.spc-10{fill:#d78c28;opacity:0.45;}.spc-10,.spc-13,.spc-16,.spc-18,.spc-22,.spc-23,.spc-25{isolation:isolate;}.spc-11{fill:#131413;}.spc-12{fill:url(#sp-linear-gradient-4);}.spc-13{fill:#7b7e7a;}.spc-13,.spc-22{opacity:0.65;}.spc-14{fill:#101110;}.spc-15{fill:url(#sp-linear-gradient-5);}.spc-16{fill:#6d716e;}.spc-16,.spc-23{opacity:0.55;}.spc-17{fill:url(#sp-linear-gradient-6);}.spc-18{fill:#4b4e4b;opacity:0.7;}.spc-19{fill:#1e1f1e;}.spc-20{fill:#393b38;}.spc-21{fill:url(#sp-linear-gradient-7);}.spc-22{fill:url(#sp-linear-gradient-8);}.spc-23{fill:#bcd749;}.spc-24{fill:url(#sp-linear-gradient-9);}.spc-25{fill:#f2f6da;opacity:0.88;}.spc-26{fill:url(#sp-linear-gradient-10);}.spc-27{fill:url(#sp-linear-gradient-11);}.spc-28{fill:url(#sp-linear-gradient-12);}.spc-29{fill:url(#sp-linear-gradient-13);}.spc-30{fill:#141514;}.spc-31{fill:#2a2c2a;}</style><clipPath id="sp-clip-path"><rect class="spc-1" x="95.54" y="68.25" width="660.66" height="660.66" rx="143.54"/></clipPath><linearGradient id="sp-linear-gradient" x1="-837.77" y1="400.34" x2="-837.13" y2="400.98" gradientTransform="matrix(718, 0, 0, -718, 601716, 288072)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d1dd26"/><stop offset="0.4" stop-color="#87c540"/><stop offset="0.75" stop-color="#54b848"/><stop offset="1" stop-color="#156c37"/></linearGradient><radialGradient id="sp-radial-gradient" cx="-837.68" cy="400.49" r="0.41" gradientTransform="matrix(718, 0, 0, -718, 601716, 288072)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0e92e" stop-opacity="0.95"/><stop offset="0.6" stop-color="#abd037" stop-opacity="0.4"/><stop offset="1" stop-color="#5cba47" stop-opacity="0"/></radialGradient><radialGradient id="sp-radial-gradient-2" cx="-837.13" cy="400.92" r="0.41" gradientTransform="matrix(718, 0, 0, -718, 601716, 288072)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0f4722" stop-opacity="0.95"/><stop offset="0.65" stop-color="#167b3e" stop-opacity="0.4"/><stop offset="1" stop-color="#4fb848" stop-opacity="0"/></radialGradient><linearGradient id="sp-linear-gradient-2" x1="-837.36" y1="400.57" x2="-837.04" y2="400.25" gradientTransform="matrix(718, 0, 0, -718, 601716, 288072)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5bba47" stop-opacity="0"/><stop offset="1" stop-color="#a6ce38" stop-opacity="0.85"/></linearGradient><linearGradient id="sp-linear-gradient-3" x1="-837.01" y1="401.35" x2="-836.08" y2="401.16" gradientTransform="matrix(372, 0, 0, -163, 311595, 65939)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fee021"/><stop offset="0.55" stop-color="#ffcb0c"/><stop offset="1" stop-color="#e5a324"/></linearGradient><linearGradient id="sp-linear-gradient-4" x1="-820.08" y1="401.63" x2="-819.16" y2="400.71" gradientTransform="matrix(41.06, 0, 0, -190, 33863.12, 76576)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#575a57"/><stop offset="0.4" stop-color="#262725"/><stop offset="1" stop-color="#0c0d0d"/></linearGradient><linearGradient id="sp-linear-gradient-5" x1="-821.18" y1="401.45" x2="-820.26" y2="400.53" gradientTransform="matrix(41.06, 0, 0, -190, 34336.14, 76576)" xlink:href="#sp-linear-gradient-4"/><linearGradient id="sp-linear-gradient-6" x1="-837.26" y1="401.2" x2="-836.34" y2="400.28" gradientTransform="matrix(436.28, 0, 0, -409, 365491.17, 164238)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#272826"/><stop offset="0.45" stop-color="#131413"/><stop offset="1" stop-color="#080a09"/></linearGradient><linearGradient id="sp-linear-gradient-7" x1="-836.91" y1="401.15" x2="-836.31" y2="400.36" gradientTransform="matrix(400.28, 0, 0, -376.5, 335305.17, 151225.5)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#cadc54"/><stop offset="0.28" stop-color="#94c93d"/><stop offset="0.7" stop-color="#5bba47"/><stop offset="1" stop-color="#1c9c48"/></linearGradient><linearGradient id="sp-linear-gradient-8" x1="-831.41" y1="400.86" x2="-830.49" y2="400.86" gradientTransform="matrix(98.14, 0, 0, -305, 82113.14, 122621)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1a8140"/><stop offset="1" stop-color="#204e25"/></linearGradient><linearGradient id="sp-linear-gradient-9" x1="-837.17" y1="401.29" x2="-836.25" y2="400.93" gradientTransform="matrix(394, 0, 0, -154, 330042, 62003)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5f6ce"/><stop offset="0.5" stop-color="#d3e170"/><stop offset="1" stop-color="#93c83e"/></linearGradient><linearGradient id="sp-linear-gradient-10" x1="-836.25" y1="401.41" x2="-835.66" y2="400.49" gradientTransform="matrix(289, 0, 0, -261, 241785, 105272)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#535653"/><stop offset="0.35" stop-color="#2a2c2a"/><stop offset="1" stop-color="#0c0d0d"/></linearGradient><linearGradient id="sp-linear-gradient-11" x1="-834.34" y1="402.09" x2="-833.42" y2="401.17" gradientTransform="matrix(166, 0, 0, -112, 138683, 45523)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#777a77"/><stop offset="0.5" stop-color="#434643"/><stop offset="1" stop-color="#1e201e"/></linearGradient><linearGradient id="sp-linear-gradient-12" x1="-835.54" y1="401.41" x2="-836.13" y2="400.49" gradientTransform="matrix(289, 0, 0, -261, 242214, 105272)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#494c49"/><stop offset="0.4" stop-color="#232422"/><stop offset="1" stop-color="#0b0c0b"/></linearGradient><linearGradient id="sp-linear-gradient-13" x1="-833.59" y1="402.09" x2="-834.51" y2="401.17" gradientTransform="matrix(166, 0, 0, -112, 139045, 45523)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6c706c"/><stop offset="0.5" stop-color="#393b38"/><stop offset="1" stop-color="#1a1b1a"/></linearGradient><radialGradient id="sp-halo-grad"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="spc-2"><rect class="spc-3" x="95.54" y="68.25" width="660.66" height="660.66"/><rect class="spc-4" x="95.54" y="68.25" width="660.66" height="660.66"/><rect class="spc-5" x="95.54" y="68.25" width="660.66" height="660.66"/><rect class="spc-6" x="95.54" y="68.25" width="660.66" height="660.66"/><g id="sp-character"><rect class="spc-8" x="244.42" y="398.58" width="363.72" height="171.53"/><path class="spc-8" d="M203.19,493.35H648.54L608.05,599.17H243.68Z"/><path class="spc-9" d="M254.72,456.55c0,56.19,26.68,137.93,79.13,166.54h184C570.33,594.48,597,512.74,597,456.55L548.24,477H303.49Z"/><path class="spc-10" d="M511.44,521,597,456.55c0,50.61-26.68,124.22-79.13,150H483.83A111.85,111.85,0,0,0,511.44,521Z"/><g id="sp-left-ear"><path class="spc-11" d="M234.48,267.92c-38.65,13.8-58,64.41-57,115,.92,46,23,83.73,57,92h12.88v-207Z"/><path class="spc-12" d="M227.11,281.72c-27.6,15.64-38.64,55.21-37.72,98.46.92,38.64,16.56,67.17,37.72,76.37V419.74c-12-12-15.64-26.68-15.64-46,0-21.17,5.52-36.81,15.64-48.77Z"/><path class="spc-13" d="M226.19,286.32c-18.4,12.88-28.52,35-30.36,58.89a52.79,52.79,0,0,1,30.36-22.08Z"/></g><g id="sp-right-ear"><path class="spc-14" d="M617.25,267.92c38.65,13.8,58,64.41,57,115-.92,46-23,83.73-57,92H604.37v-207Z"/><path class="spc-15" d="M624.61,281.72c27.61,15.64,38.65,55.21,37.73,98.46-.92,38.64-16.56,67.17-37.73,76.37V419.74c12-12,15.65-26.68,15.65-46,0-21.17-5.52-36.81-15.65-48.77Z"/><path class="spc-16" d="M625.53,286.32c18.41,12.88,28.53,35,30.37,58.89a52.78,52.78,0,0,0-30.37-22.08Z"/></g><path class="spc-17" d="M425.86,137.26,280.48,196.15c-10.12,4.6-16.56,12.88-21.16,23l-31.28,69c-3.69,9.2-3.69,20.25-.93,30.37l32.21,146.3a40.62,40.62,0,0,0,20.24,25.76l45.09,23H527.08l45.09-23a40.62,40.62,0,0,0,20.24-25.76l32.2-146.3c2.77-10.12,2.77-21.17-.92-30.37l-31.28-69c-4.6-10.12-11-18.4-21.16-23Z"/><path class="spc-18" d="M425.86,137.26,280.48,196.15c-7.36,3.68-12.88,9.2-17.48,16.56l162.86-69,162.87,69c-4.6-7.36-10.12-12.88-17.48-16.56Z"/><path class="spc-19" d="M284.16,492.43l40.49,21.17H527.08l40.49-21.17-42.33,38.65c-55.21,9.2-143.54,9.2-198.75,0Z"/><path class="spc-20" d="M306.25,504.4l20.24,26.68c55.21,9.2,143.54,9.2,198.75,0l20.24-26.68-23.92,12.88H330.17Z"/><g id="sp-visor"><path class="spc-21" d="M425.86,155.66,293.36,209c-9.2,3.68-15.64,11-19.32,20.24L244.6,292.76c-3.68,8.28-3.68,17.49-.92,26.69l58.89,161c3.68,10.12,12.88,16.56,23.92,17.48a1194.75,1194.75,0,0,0,198.75,0c11-.92,20.24-7.36,23.92-17.48l58.89-161c2.76-9.2,2.76-18.41-.92-26.69l-29.44-63.49c-3.68-9.2-10.12-16.56-19.33-20.24Z"/><path class="spc-22" d="M577.69,229.27l29.44,63.49c3.68,8.28,3.68,17.49.92,26.69l-58.89,161C545.48,490.59,536.28,497,525.24,498l-5.52-.92,56.13-187.7c1.84-7.37,1.84-15.65-1.84-23l-19.33-69Z"/><path class="spc-23" d="M274,229.27,244.6,292.76c-3.68,8.28-3.68,17.49-.92,26.69l58.89,161c3.68,10.12,12.88,16.56,23.92,17.48L332,497l-56.13-187.7c-1.84-7.37-1.84-15.65,1.84-23l19.33-69Z"/><path class="spc-24" d="M425.86,155.66,293.36,209c-9.2,3.68-15.64,11-19.32,20.24L244.6,292.76l11,4.6,27.6-60.73c3.68-8.28,9.2-14.72,17.49-17.48l125.13-51.53L551,219.15c8.29,2.76,13.81,9.2,17.49,17.48l27.6,60.73,11-4.6-29.44-63.49c-3.68-9.2-10.12-16.56-19.33-20.24Z"/><path class="spc-25" d="M304.41,227.43c22.08-11,44.16-17.48,60.73-19.32,7.36-.92,9.2,6.44,3.68,12-20.25,18.4-41.41,38.65-63.49,55.21-8.28,6.44-25.77,4.6-23-6.44C286.92,252.28,293.36,233.87,304.41,227.43Z"/></g><g id="sp-chest-armor"><path class="spc-26" d="M95.54,603.77l81.89-104c6.44-7.36,15.64-11,25.76-11H217c3.68,29.45,41.41,60.73,111.34,81.9L343.05,613l18.41,115.94H95.54Z"/><path class="spc-27" d="M183,495.19c5.52-4.6,12.88-6.44,20.24-6.44h14.72c4.6,29.45,42.33,60.73,110.42,81.9l7.36,21.16C252.88,567.88,200.43,532.92,183,495.19Z"/><path class="spc-28" d="M756.19,603.77l-81.89-104c-6.44-7.36-15.64-11-25.76-11h-13.8c-3.68,29.45-41.41,60.73-111.34,81.9L508.68,613,490.27,728.91H756.19Z"/><path class="spc-29" d="M668.78,495.19c-5.52-4.6-12.88-6.44-20.24-6.44H633.82c-4.6,29.45-42.33,60.73-110.42,81.9L516,591.81C598.85,567.88,651.3,532.92,668.78,495.19Z"/><path class="spc-30" d="M328.33,570.65,343.05,613H508.68l14.72-42.32L516,591.81,508.68,613,490.27,728.91H361.46L343.05,613l-7.36-21.16Z"/><path class="spc-31" d="M343.05,613H508.68L505,623.09H346.73Z"/></g></g></g><g class="splash-star-fall" id="sp-star"><circle class="splash-halo" cx="642.1" cy="175" r="95" fill="url(#sp-halo-grad)"/><path class="spc-7 splash-star" d="M642.1,120.7q7.35,42.31,50.61,52.45-43.26,10.11-50.61,56.12-7.36-46-51.53-56.12Q634.73,163,642.1,120.7Z"/></g></svg>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'cloverSplashSeen';
+  var root = document.documentElement;
+  var splash = document.getElementById('splash');
+  if (!splash) return;
+  if (!root.classList.contains('splash-active')) {          // intro already seen this session
+    if (splash.parentNode) splash.parentNode.removeChild(splash);
+    return;
+  }
+
+  var done = false, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function readTime(name, fallback) {                       // reads timings from the CSS so there is one source of truth
+    try {
+      var v = getComputedStyle(splash).getPropertyValue(name).trim();
+      var n = parseFloat(v);
+      if (!v || isNaN(n)) return fallback;
+      return /ms$/.test(v) ? n : n * 1000;
+    } catch (e) { return fallback; }
+  }
+
+  // Work out how far above the screen the star must start so it really falls in from outside the viewport.
+  function measure() {
+    var svg = splash.querySelector('svg');
+    if (!svg) return;
+    var r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    var s = r.width / 820;                                   // viewBox width
+    var drop = (r.top + 229.3 * s + 24) / s;                 // star bottom tip (y≈229.3) + margin, in SVG units
+    splash.style.setProperty('--star-drop', drop.toFixed(1));
+  }
+
+  function cleanup() {
+    root.classList.remove('splash-revealing');
+    if (splash.parentNode) splash.parentNode.removeChild(splash);
+  }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    window.removeEventListener('resize', measure);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+
+    // Re-arm the hero reveal so its entrance animation plays as the splash fades (instead of finishing unseen underneath)
+    var again = [];
+    try {
+      var vh = window.innerHeight;
+      var list = document.querySelectorAll('.reveal.visible');
+      for (var j = 0; j < list.length; j++) {
+        var b = list[j].getBoundingClientRect();
+        if (b.top < vh && b.bottom > 0) { list[j].style.transition = 'none'; list[j].classList.remove('visible'); again.push(list[j]); }
+      }
+      void root.offsetWidth;
+      for (var k = 0; k < again.length; k++) again[k].style.transition = '';
+    } catch (e) {}
+
+    root.classList.remove('splash-active');                  // site becomes visible + interactive right now
+    root.classList.add('splash-revealing');
+    splash.classList.add('is-revealing');                    // black layer fades away
+    if (again.length) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { for (var m = 0; m < again.length; m++) again[m].classList.add('visible'); });
+      });
+    }
+    setTimeout(cleanup, readTime('--sp-fade', 700) + 250);
+  }
+
+  later(finish, 9000);                                       // failsafe: never get stuck
+
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  if (reduced) {                                             // static version: logo in place, short hold, soft fade
+    splash.classList.add('is-static');
+    later(finish, 900);
+  } else {
+    try {
+      measure();
+      window.addEventListener('resize', measure);
+      requestAnimationFrame(function () { splash.classList.add('is-playing'); });
+      later(finish, readTime('--sp-hold-until', 5700));
+    } catch (e) { finish(); }
+  }
+})();
+</script>
+
 
 <!-- ─── NAV ──────────────────────────────────────── -->
 <nav class="nav" id="nav">
@@ -335,7 +441,7 @@
         <!-- BRAND -->
         <div class="brand-section">
             <div class="brand-logo-row">
-                <img src="assets/images/logo/clover g2.png" alt="Clover Digital Logo" class="brand-logo">
+                <img src="assets/images/logo/clover footer.svg" alt="Clover Digital Logo" class="brand-logo">
             </div>
             <p class="brand-description">
                 We engineer digital excellence that drives growth.
